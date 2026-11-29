@@ -4,6 +4,7 @@ import { ArrowLeft,ArrowUpRight } from 'lucide-react';
 import { SchemeChecklist } from '../components/SchemeChecklist';
 import { useAuth } from '../hooks/useAuth';
 import { api } from '../services/api';
+import { readCatalog } from '../services/catalogRequest';
 import { errorMessage } from '../services/workflow';
 import { dateLabel,describeStatus,schemeSections,unavailable } from '../services/schemeDetails';
 import type { Description,SchemeStatus,Section } from '../services/schemeDetails';
@@ -35,15 +36,19 @@ export const SchemeDetailPage=({section='schemes'}:{section?:'schemes'|'certific
   const [saving,setSaving]=useState(false);
   const [entry,setEntry]=useState<Detail>();
   const [error,setError]=useState('');
+  const [loadingMessage,setLoadingMessage]=useState('Loading details…');
   const certificate=entry?isCertificateRecord(entry):section==='certificates';
   const detailPath=(certificate?'/certificates/':'/schemes/')+id;
   useEffect(()=>{
     const controller=new AbortController();
-    setEntry(undefined);setError('');setActionError('');setFollowing(false);
-    api.get<{data:Detail}>('/schemes/'+id,{signal:controller.signal})
-      .then(result=>setEntry(result.data.data))
-      .catch(err=>{if (!controller.signal.aborted) setError(errorMessage(err));});
-    return ()=>controller.abort();
+    setEntry(undefined);setError('');setActionError('');setFollowing(false);setLoadingMessage('Loading details…');
+    const slow=setTimeout(()=>setLoadingMessage('The server is taking longer to respond. Still loading details…'),8000);
+    readCatalog<Detail>('/schemes/'+id,{signal:controller.signal,
+      onRetry:(attempt,total)=>setLoadingMessage(`The server may be starting. Retrying details automatically (${attempt} of ${total})…`),
+    }).then(result=>{if (!controller.signal.aborted) setEntry(result);})
+      .catch(err=>{if (!controller.signal.aborted) setError(errorMessage(err));})
+      .finally(()=>clearTimeout(slow));
+    return ()=>{clearTimeout(slow);controller.abort();};
   },[id]);
 
   useEffect(()=>{
@@ -62,7 +67,7 @@ export const SchemeDetailPage=({section='schemes'}:{section?:'schemes'|'certific
   if(entry && ((section==='certificates')!==certificate))return <Navigate replace to={detailPath+(params.toString()?'?'+params.toString():'')}/>;
   return <div className="workflow">
     <Link to={certificate?'/certificates':'/schemes'} className="back-link"><ArrowLeft size={17}/>{certificate?'All certificates':'All schemes'}</Link>
-    {error ? <p role="alert" className="workflow-error">{error}</p> : !entry ? <p role="status">{certificate?'Loading certificate…':'Loading scheme…'}</p> : <>
+    {error ? <p role="alert" className="workflow-error">{error}</p> : !entry ? <p role="status" aria-live="polite">{loadingMessage}</p> : <>
       <header className="workflow-heading"><div><h1>{entry.scheme_name}</h1><p>{[entry.department,entry.coverage_state,entry.category].filter(Boolean).join(' · ')}</p></div></header>
       <section className="workflow-card">
         {actionError && <p role="alert" className="workflow-error">{actionError}</p>}

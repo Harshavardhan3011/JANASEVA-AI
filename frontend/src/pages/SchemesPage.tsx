@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { indianStates } from '../services/indianStates';
 import { api } from '../services/api';
+import { readCatalog } from '../services/catalogRequest';
 import { errorMessage } from '../services/workflow';
 import { SchemeCard } from '../components/SchemeCard';
 import type { SchemeCardData } from '../components/SchemeCard';
@@ -24,12 +25,17 @@ export const SchemesPage=({section='schemes'}:{section?:'schemes'|'certificates'
  const [type,setType]=useState('');const [department,setDepartment]=useState('');const [audience,setAudience]=useState('');const [regulatoryStatus,setRegulatoryStatus]=useState('');
  const [schemes,setSchemes]=useState<SchemeCardData[]>();
  const [error,setError]=useState('');
+ const [loadingMessage,setLoadingMessage]=useState('Loading catalog…');
  const [retry,setRetry]=useState(0);
  useEffect(()=>{
-   const controller=new AbortController();setSchemes(undefined);setError('');
-   api.get('/schemes',{params:{q:query,...(certificates?{type:'citizen_service'}:{})},signal:controller.signal}).then(result=>setSchemes((result.data.data as SchemeCardData[]).filter(record=>certificates?isCertificateRecord(record):!isCertificateRecord(record))))
-     .catch(err=>{if (!controller.signal.aborted) setError(errorMessage(err));});
-   return ()=>controller.abort();
+   const controller=new AbortController();setSchemes(undefined);setError('');setLoadingMessage('Loading catalog…');
+   const slow=setTimeout(()=>setLoadingMessage('The catalog is taking longer to respond. Still loading…'),8000);
+   readCatalog<SchemeCardData[]>('/schemes',{params:{q:query,...(certificates?{type:'citizen_service'}:{})},signal:controller.signal,
+     onRetry:(attempt,total)=>setLoadingMessage(`The server may be starting. Retrying catalog automatically (${attempt} of ${total})…`),
+   }).then(records=>{if (!controller.signal.aborted) setSchemes(records.filter(record=>certificates?isCertificateRecord(record):!isCertificateRecord(record)));})
+     .catch(err=>{if (!controller.signal.aborted) setError(errorMessage(err));})
+     .finally(()=>clearTimeout(slow));
+   return ()=>{clearTimeout(slow);controller.abort();};
  },[query,certificates,retry]);
  useEffect(()=>{setInput(query);},[query]);
  useEffect(()=>{
@@ -67,7 +73,7 @@ export const SchemesPage=({section='schemes'}:{section?:'schemes'|'certificates'
    </section>
    {certificates && <CertificateDirectory query={query} state={state} kind={certificateKind} department={department}/>}
    {certificates && <h2 className="text-2xl font-bold mt-6">Published certificate records</h2>}
-   {error?<div role="alert" className="workflow-error"><p>{error} {certificates?'The public certificate directory above is still available.':''}</p><button className="secondary-action" onClick={()=>setRetry(value=>value+1)}>Retry catalog</button></div>:!filtered?<p role="status">{certificates?'Loading certificates…':'Loading schemes…'}</p>:<>
+   {error?<div role="alert" className="workflow-error"><p>{error} {certificates?'The public certificate directory above is still available.':''}</p><button className="secondary-action" onClick={()=>setRetry(value=>value+1)}>Retry catalog</button></div>:!filtered?<p role="status" aria-live="polite">{loadingMessage}</p>:<>
      <p role="status">{filtered.length?filtered.length+(certificates?(filtered.length===1?' published certificate':' published certificates'):' published records'):certificates?'No verified certificates match your search. Try another state, certificate type or keyword.':'No verified records match these filters. Try another type, state or keyword.'}</p>
      <div className="grid gap-4 lg:grid-cols-2">{filtered.map(scheme=><SchemeCard key={scheme.id} scheme={scheme}/>)}</div>
    </>}
