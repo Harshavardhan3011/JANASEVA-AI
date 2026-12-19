@@ -8,7 +8,7 @@ import type { AddressInfo } from 'node:net';
 test('email verification, recovery, admin invitations and account preservation',{timeout:120000},async()=>{
  const directory=await mkdtemp(join(tmpdir(),'janaseva-auth-'));
  Object.assign(process.env,{BREVO_API_KEY:'',NODE_ENV:'test',DATA_DIR:directory,DATABASE_URL:'',SUPABASE_URL:'',SUPABASE_SERVICE_ROLE_KEY:'',
-   SMTP_HOST:'smtp.fixture.test',SMTP_FROM:'JANASEVA AI <sender@example.test>',APP_PUBLIC_URL:'https://janaseva.example.test',
+   SMTP_HOST:'smtp.fixture.test',SMTP_FROM:'JanSetu AI <sender@example.test>',APP_PUBLIC_URL:'https://janaseva.example.test',
    LLM_API_KEY:'',Adminmail:'',AdminPass:''});
  const mailer=require('nodemailer');
  const original=mailer.createTransport;

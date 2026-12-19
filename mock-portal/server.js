@@ -28,13 +28,13 @@ function authorized(req, requiredMode) {
   return timingSafeEqual(createHmac('sha256',secret).update(mode+':'+id).digest(),Buffer.from(proof,'hex'));
 }
 const html = (heading,body) => `<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading} | JANASEVA Demo Portal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading} | JanSetu AI Demo Portal</title>
 <style>body{margin:0;background:#f1f6f9;color:#102a43;font:16px system-ui}main{max-width:720px;margin:42px auto;padding:34px;background:#fff;border:1px solid #d7e4ed;border-radius:18px}
 header{color:#0c6c6c;font-weight:bold;letter-spacing:1px;font-size:.8rem}h1{font-size:2rem}p{color:#486581;line-height:1.5}
 label{display:grid;gap:6px;margin:14px 0;font-weight:600}input{font:inherit;padding:10px;border:1px solid #9fb3c8;border-radius:6px}button{background:#0d47a1;color:#fff;font:inherit;padding:12px 18px;border:0;border-radius:7px}
 code{font-size:1.35rem;color:#066765}label.check{display:flex;align-items:center;gap:10px}</style>
-<main><header>JANASEVA AI · DEMONSTRATION PORTAL</header><h1>${heading}</h1>${body}</main></html>`;
-app.get('/',(_req,res) => res.send(html('Scholarship demo portal','<p>Open a scholarship application in JANASEVA AI to use this simulated portal.</p>')));
+<main><header>JanSetu AI · DEMONSTRATION PORTAL</header><h1>${heading}</h1>${body}</main></html>`;
+app.get('/',(_req,res) => res.send(html('Scholarship demo portal','<p>Open a scholarship application in JanSetu AI to use this simulated portal.</p>')));
 app.get('/demo/apply/:id',(req,res) => {
   if (!authorized(req)) return res.sendStatus(403);
   const field = (name,label,attributes='') => `<label>${label}<input required name="${name}" id="${name}" ${attributes}></label>`;
@@ -47,7 +47,7 @@ app.get('/demo/apply/:id',(req,res) => {
       ${field('board_percentile','Class XII board percentile','type="number" min="0" max="100" step="any"')}
       ${field('annual_income','Annual family income (₹)','type="number" min="0" step="1"')}
       <label class="check"><input id="evidence_reviewed" required type="checkbox" name="evidence_reviewed"> Income certificate and marksheet reviewed</label>
-      ${req.get('x-janaseva-mode') === 'submit' ? '<button>Submit demo application</button>' : '<p>Waiting for final approval in JANASEVA AI.</p>'}
+      ${req.get('x-janaseva-mode') === 'submit' ? '<button>Submit demo application</button>' : '<p>Waiting for final approval in JanSetu AI.</p>'}
     </form>`));
 });
 app.post('/demo/submit/:id',(req,res) => {

@@ -21,7 +21,7 @@ async function main() {
    assert.equal((await page.locator('header nav').boundingBox()).y,navTop);
    await page.getByRole('link',{name:'Ask AI',exact:true}).click();
    await page.getByRole('textbox',{name:'Your question',exact:true}).fill('Find scholarships for a third-year mechanical engineering student in Andhra Pradesh.');
-   await page.getByRole('button',{name:'Ask JANASEVA AI',exact:true}).click();
+   await page.getByRole('button',{name:'Ask JanSetu AI',exact:true}).click();
    await page.getByRole('link',{name:'Official source',exact:true}).first().waitFor({timeout:60000});
    if (!process.env.JANASEVA_TEST_EMAIL || !process.env.JANASEVA_TEST_PASSWORD) {
    await page.goto(base+'/register');

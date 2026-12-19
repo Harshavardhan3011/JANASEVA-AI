@@ -34,7 +34,7 @@ Both IP and email limits remain enforced. A blocked email request returns JSON w
    | `SMTP_SECURE` | `false` (the mailer requires STARTTLS) |
    | `SMTP_USER` | SMTP login copied from Brevo |
    | `SMTP_PASS` | Generated SMTP key |
-   | `SMTP_FROM` | `JANASEVA AI <your-verified-sender@example.com>` using your actual verified sender |
+   | `SMTP_FROM` | `JanSetu AI <your-verified-sender@example.com>` using your actual verified sender |
    | `APP_PUBLIC_URL` | `https://frontend-alpha-five-81.vercel.app` or your actual public frontend origin |
    | `TRUST_PROXY_HOPS` | `1` for the Render reverse proxy; default `0` locally |
 

@@ -38,7 +38,7 @@ async function main(){
    await page.setViewportSize({width,height:900});await page.goto(frontend+'/certificates/guides/disability');await page.getByText('NIL (as stated by DEPwD)',{exact:false}).waitFor();
    assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth),width,'Guide fits viewport');
   }
-  await page.goto(frontend+'/ask?q='+encodeURIComponent('What documents do I need for a UDID disability certificate?'));await page.getByRole('button',{name:'Ask JANASEVA AI',exact:true}).click();
+  await page.goto(frontend+'/ask?q='+encodeURIComponent('What documents do I need for a UDID disability certificate?'));await page.getByRole('button',{name:'Ask JanSetu AI',exact:true}).click();
   await page.getByRole('link',{name:/Disability certificate.*View guide/}).waitFor();assert.match(await page.locator('article').innerText(),/Identity proof/);assert.match(await page.locator('article').innerText(),/depwd.gov.in/);
   await page.route('**/api/v1/schemes?*',route=>route.abort());await page.goto(frontend+'/certificates');await page.getByRole('button',{name:'Retry catalog',exact:true}).waitFor();
   await page.getByRole('heading',{name:'Certificate guides and official links',exact:true}).waitFor();await page.getByRole('link',{name:'Income certificate',exact:true}).first().click();await page.getByRole('heading',{name:'Where to apply',exact:true}).waitFor();

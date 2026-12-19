@@ -1,8 +1,8 @@
-# JANASEVA AI
+# JanSetu AI
 
 **India-wide government information, official-source explanations, and a personal citizen workspace.**
 
-JANASEVA AI helps citizens find relevant government schemes, understand requirements, save useful results, and open official application portals. It combines public search, an AI-assisted question interface, personal preparation tracking, and administration of sources and discovery jobs.
+JanSetu AI helps citizens find relevant government schemes, understand requirements, save useful results, and open official application portals. It combines public search, an AI-assisted question interface, personal preparation tracking, and administration of sources and discovery jobs.
 
 Certificate services have a separate public section at `/certificates`, with state, certificate-type and issuing-department filters. Published income, caste, birth, residence and other certificate services appear there automatically from the existing catalog. Cards and details show verified fees, processing times, documents and official application links. Certificate records are separated from the scheme listing; existing `/schemes/:id` certificate links redirect to `/certificates/:id` and retain their account save flow. This presentation change requires no migration or new environment variables and adds no placeholder production records.
 
@@ -39,7 +39,7 @@ The broader vision is international scheme discovery. **The current implementati
 
 Government scheme information is distributed across ministry, state, department, district, and municipal portals. Citizens can struggle to discover relevant programs, interpret eligibility rules, or distinguish current application windows from old announcements.
 
-JANASEVA AI brings published information into a searchable catalog, retains official evidence, and supports application preparation through a personal dashboard. Search categories include education, agriculture, health, housing, employment, finance, and social welfare as records become available.
+JanSetu AI brings published information into a searchable catalog, retains official evidence, and supports application preparation through a personal dashboard. Search categories include education, agriculture, health, housing, employment, finance, and social welfare as records become available.
 
 The platform does not sanction benefits or guarantee eligibility. Issuing authorities make those decisions. Citizens follow official application links; only the separate mock-portal demonstration automates submission.
 
@@ -479,7 +479,7 @@ The government-information increment adds an official-fixture integration test t
 
 ## Academic contribution and limitations
 
-The base paper is [Government Schemes Recommendation with Multi-Language Chatbot Using RAG Vector Search and Conversational AI (IJFMR, 2026)](https://www.ijfmr.com/papers/2026/3/79624.pdf). It identifies automated consumption of live policy changes as future work. JANASEVA AI extends that direction through approved-source discovery, evidence validation, versioned updates, failure preservation, and personal preparation tracking. Login, dashboards, and chatbots alone are not novel research contributions.
+The base paper is [Government Schemes Recommendation with Multi-Language Chatbot Using RAG Vector Search and Conversational AI (IJFMR, 2026)](https://www.ijfmr.com/papers/2026/3/79624.pdf). It identifies automated consumption of live policy changes as future work. JanSetu AI extends that direction through approved-source discovery, evidence validation, versioned updates, failure preservation, and personal preparation tracking. Login, dashboards, and chatbots alone are not novel research contributions.
 
 Evaluate discovery-to-publication delay, change-detection accuracy, duplicate prevention, consistency with official evidence, search relevance, and account isolation on a documented dataset. Do not report another paper's measurements as this project's results.
 

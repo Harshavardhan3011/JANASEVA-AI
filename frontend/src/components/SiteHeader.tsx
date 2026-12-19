@@ -23,8 +23,8 @@ export function SiteHeader() {
     }
   }}>
     <div className="civic-shell civic-nav">
-      <Link className="civic-brand" to="/" aria-label="JANASEVA AI home" onClick={closeMenu}>
-        <span><Landmark size={22} aria-hidden="true" /></span><strong>JANASEVA<span> AI</span></strong>
+      <Link className="civic-brand" to="/" aria-label="JanSetu AI home" onClick={closeMenu}>
+        <span><Landmark size={22} aria-hidden="true" /></span><strong>JanSetu<span> AI</span></strong>
       </Link>
       <nav aria-label="Main navigation">{links.map(link => <NavLink key={link.to} to={link.to}>{link.label}</NavLink>)}</nav>
       <div className="civic-nav-actions">

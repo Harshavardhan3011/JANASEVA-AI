@@ -41,7 +41,7 @@ export const AssistantPage=()=>{
    catch(err) {setError(errorMessage(err));}
  }
  return <div className="workflow">
-   <header className="workflow-heading"><div><h1>Ask JANASEVA AI</h1><p>A direct answer, your next action, and the official source. Ask about schemes, services or notices.</p></div>
+   <header className="workflow-heading"><div><h1>Ask JanSetu AI</h1><p>A direct answer, your next action, and the official source. Ask about schemes, services or notices.</p></div>
      {user && <select aria-label="Conversation history" disabled={busy} value={conversation} onChange={event=>void open(event.target.value)}>
        <option value="">New conversation</option>{conversations.map(item=><option key={item.id} value={item.id}>{item.title.slice(0,60)}</option>)}
      </select>}
@@ -58,7 +58,7 @@ export const AssistantPage=()=>{
      </article>)}
      <form className="grid gap-3 pt-4" onSubmit={event=>{event.preventDefault();void send(input);}}>
        <label className="grid gap-2">Your question<input placeholder="Search schemes or ask a question" value={input} maxLength={1500} onChange={event=>setInput(event.target.value)}/></label>
-       <button className="primary-action" disabled={busy || !input.trim()}>{busy?'Finding schemes…':'Ask JANASEVA AI'}</button>
+       <button className="primary-action" disabled={busy || !input.trim()}>{busy?'Finding schemes…':'Ask JanSetu AI'}</button>
      </form>
      {error && <p role="alert" className="workflow-error">{error} You can also use Explore Schemes.</p>}
      {busy && <p role="status">Checking the published catalog…</p>}

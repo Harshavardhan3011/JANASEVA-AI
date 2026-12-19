@@ -31,7 +31,7 @@ async function main(){
   for(const width of [1440,390]) {
    await page.setViewportSize({width,height:900});let headerSize;
    for(const route of ['/','/schemes','/certificates','/ask','/login','/register']) {
-    await page.goto(frontend+route);const header=page.locator('.site-header');await header.getByRole('link',{name:'JANASEVA AI home',exact:true}).waitFor();
+    await page.goto(frontend+route);const header=page.locator('.site-header');await header.getByRole('link',{name:'JanSetu AI home',exact:true}).waitFor();
     assert.equal(await header.locator('.civic-brand svg').count(),1);const box=await header.boundingBox();
     if(headerSize)assert.deepEqual([box.x,box.width,box.height],headerSize);else headerSize=[box.x,box.width,box.height];
     await fits();if(width===390){await header.getByLabel('Toggle navigation',{exact:true}).click();await header.getByRole('navigation',{name:'Mobile navigation',exact:true}).getByRole('link',{name:'Explore Schemes',exact:true}).waitFor();await page.keyboard.press('Escape');assert.equal(await header.locator('.site-mobile-menu').getAttribute('open'),null);}
@@ -55,7 +55,7 @@ async function main(){
   await page.goto(frontend+'/schemes/'+ids.svamitva);await page.getByRole('heading',{name:'Agenda and announcement',exact:true}).waitFor();assert.equal(await page.getByRole('link',{name:'Apply on official portal',exact:true}).count(),0);await page.getByText('2026-11-20',{exact:true}).waitFor();
   await page.goto(frontend+'/schemes/'+ids['pension-en']);await page.getByText('2026-11-27',{exact:true}).waitFor();await page.getByText('2026-12-04',{exact:true}).waitFor();await page.getByText('Hearing time unspecified',{exact:true}).waitFor();
   await page.getByText('Registration deadline',{exact:true}).scrollIntoViewIfNeeded();await page.screenshot({path:join(screenshots,'pension-desktop.png')});
-  await page.goto(frontend+'/ask');await page.getByRole('textbox',{name:'Your question',exact:true}).fill('Delhi Pension Adalat registration deadline and hearing date');await page.getByRole('button',{name:'Ask JANASEVA AI',exact:true}).click();await page.getByText(/Hearing time unspecified/).first().waitFor();
+  await page.goto(frontend+'/ask');await page.getByRole('textbox',{name:'Your question',exact:true}).fill('Delhi Pension Adalat registration deadline and hearing date');await page.getByRole('button',{name:'Ask JanSetu AI',exact:true}).click();await page.getByText(/Hearing time unspecified/).first().waitFor();
   await page.goto(frontend+'/login');await page.locator('[name=email]').fill('record-demo@example.test');await page.locator('[name=password]').fill('RecordDemoPassword123!');await page.locator('button[type=submit]').click();await page.waitForURL('**/dashboard');
   await page.goto(frontend+'/dashboard/profile');await page.getByLabel('State or UT',{exact:true}).fill('Andhra Pradesh');await page.getByLabel('District',{exact:true}).fill('Nandyal');await page.getByRole('button',{name:'Save profile',exact:true}).click();await page.getByRole('status').filter({hasText:'Profile saved.'}).waitFor();
   await page.goto(frontend+'/schemes/'+ids['ap-service']);await page.getByRole('button',{name:'Prepare a personal draft',exact:true}).click();await page.waitForURL('**/dashboard/drafts/*');

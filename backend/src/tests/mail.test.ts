@@ -26,7 +26,7 @@ test('Brevo HTTPS sends all auth templates without SMTP and redacts provider fai
     assert.equal(calls.filter(call=>call.path==='/v3/smtp/email').length,3);
     for (const [index,path] of ['/verify-email','/reset-password','/accept-invitation'].entries()) {
       const body=calls[index+1].body;
-      assert.deepEqual(body.sender,{email:'sender@example.test',name:'JANASEVA AI'});
+      assert.deepEqual(body.sender,{email:'sender@example.test',name:'JanSetu AI'});
       assert.deepEqual(body.to,[{email:'owner@example.test'}]);
       assert.ok(body.htmlContent.includes(path));
       const url=new URL(body.textContent.match(/https:\/\/[^\s]+/)[0]);

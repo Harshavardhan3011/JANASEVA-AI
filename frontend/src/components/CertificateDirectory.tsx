@@ -55,7 +55,7 @@ export function CertificateDirectory({query='',state='',kind='',department=''}:{
     <p>{available?guide.overview:'Choose the issuing jurisdiction before checking documents, charges and application instructions.'}</p>
     {!available && local.length>0 && <p className="text-sm">Guides available: {[...new Set(local.map(item=>item.scope))].join('; ')}</p>}
     <div className="inline-actions"><Link className="secondary-action" to={path}>{available?'How and where to apply':'Choose state and view guidance'}</Link>
-     <Link className="text-action" to={'/ask?q='+encodeURIComponent('How do I apply for '+base.title+(state?' in '+state:'')+'?')}>Ask JANASEVA AI</Link></div>
+     <Link className="text-action" to={'/ask?q='+encodeURIComponent('How do I apply for '+base.title+(state?' in '+state:'')+'?')}>Ask JanSetu AI</Link></div>
    </article>;
   })}</div>
  </section>;
@@ -103,7 +103,7 @@ export function CertificateGuidePage() {
    {guide?.applicationUrl?<><a className="primary-action" href={guide.applicationUrl} target="_blank" rel="noopener noreferrer">Open official service portal ↗</a><p>This opens the official portal; select the named certificate service after signing in where required.</p><SourceLinks guide={guide} field="applicationUrl"/></>:<p>{state?'A service-specific application link for this jurisdiction is not verified yet.':'Choose a state above for the applicable application channel.'}</p>}
    {portal && <p><a className="text-action" href={portal.url} target="_blank" rel="noopener noreferrer">{portal.state} government website ↗</a> · Official directory fallback.</p>}
    {!guide && directory.directories.map(item=><p key={item.url}><a className="text-action" href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a> · Directory, not an application form.</p>)}
-   <Link className="secondary-action" to={'/ask?q='+encodeURIComponent('How do I apply for '+base.title+(state?' in '+state:'')+'?')}>Ask JANASEVA AI about this certificate</Link>
+   <Link className="secondary-action" to={'/ask?q='+encodeURIComponent('How do I apply for '+base.title+(state?' in '+state:'')+'?')}>Ask JanSetu AI about this certificate</Link>
   </section>
   {guide && <section className="workflow-card space-y-3"><h2 className="text-xl font-bold">Official evidence</h2>{guide.sources.map(source=><div key={source.url}><a className="text-action" href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a><p>Supports: {source.supports.join(', ')}. Checked {guide.checkedOn}.</p></div>)}</section>}
  </div>;

@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { database } from '../../config/db';
 
 const router = Router();
-router.get('/health',(_req,res) => res.json({ status:'ok',service:'JANASEVA AI' }));
+router.get('/health',(_req,res) => res.json({ status:'ok',service:'JanSetu AI' }));
 router.get('/ready',async (_req,res) => {
   try {
     await (await database()).query('select 1 from public.schemes limit 1');

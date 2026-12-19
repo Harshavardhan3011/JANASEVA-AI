@@ -1,5 +1,5 @@
 // ============================================================================
-// JANASEVA AI - Shared TypeScript Types & Interfaces (Backend)
+// JanSetu AI - Shared TypeScript Types & Interfaces (Backend)
 // ============================================================================
 
 export type WorkflowState =

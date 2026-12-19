@@ -19,7 +19,8 @@ function sender() {
  const addresses=addressparser(env.SMTP_FROM,{flatten:true});
  if (addresses.length!==1 || !z.email().safeParse(addresses[0].address).success)
    throw Object.assign(new Error('Configure one verified sender.'),{code:'MAIL_SENDER_INVALID'});
- return {email:addresses[0].address,name:addresses[0].name || 'JANASEVA AI'};
+ const {address,name}=addresses[0];
+ return {email:address,name:!name || /^janaseva ai$/i.test(name.trim())?'JanSetu AI':name};
 }
 async function brevo(path:'/account'|'/smtp/email',body?:unknown) {
  let response:Response;
@@ -65,11 +66,11 @@ export async function sendAuthMail(email:string,purpose:'verify'|'reset'|'invite
  if (env.NODE_ENV==='production' && base.protocol!=='https:') throw new Error('The public application URL must use HTTPS.');
  const path=purpose==='reset'?'/reset-password':purpose==='invite'?'/accept-invitation':'/verify-email';
  const url=new URL(path,base);url.hash=new URLSearchParams({token}).toString();
- const title=purpose==='reset'?'Reset your JANASEVA AI password':purpose==='invite'?'Your JANASEVA AI administrator invitation':'Verify your JANASEVA AI email';
+ const title=purpose==='reset'?'Reset your JanSetu AI password':purpose==='invite'?'Your JanSetu AI administrator invitation':'Verify your JanSetu AI email';
  const minutes=purpose==='reset'?env.PASSWORD_RESET_TTL_MINUTES:env.EMAIL_VERIFY_TTL_MINUTES;
  const text=title+'\n\nOpen this link and confirm on the page. Opening the link alone does not complete this action.\n'+url.href+
    '\n\nThis link expires in '+minutes+' minutes and can be used once. If you did not request it, you can ignore this email.';
- const html='<main style="font-family:Arial;max-width:560px;margin:auto;color:#173b55"><h1>JANASEVA AI</h1><h2>'+title+
+ const html='<main style="font-family:Arial;max-width:560px;margin:auto;color:#173b55"><h1>JanSetu AI</h1><h2>'+title+
      '</h2><p>Confirm this action on the page below.</p><p><a href="'+url.href.replace(/&/g,'&amp;')+'">Continue securely</a></p><p>Expires in '+minutes+
      ' minutes. This link can be used once.</p><p>If you did not request this email, you can ignore it.</p></main>';
  if (env.BREVO_API_KEY) {
@@ -77,5 +78,6 @@ export async function sendAuthMail(email:string,purpose:'verify'|'reset'|'invite
    return; // Do not retry through SMTP after an ambiguous API timeout; it could duplicate a message.
  }
  const smtp=transport();
- await smtp.sendMail({from:env.SMTP_FROM,to:email,subject:title,text,html});
+ const from=sender();
+ await smtp.sendMail({from:{address:from.email,name:from.name},to:email,subject:title,text,html});
 }

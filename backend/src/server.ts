@@ -14,7 +14,7 @@ if (env.NODE_ENV === 'production' && new URL(env.MOCK_PORTAL_URL).hostname === '
 }
 
 const server = app.listen(env.PORT, env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1', () => {
-  console.log(`JANASEVA AI API listening on port ${env.PORT}`);
+  console.log(`JanSetu AI API listening on port ${env.PORT}`);
   if (env.NODE_ENV==='production') void checkAuthMail().then(status=>console.info('Auth email check',status))
     .catch(()=>console.warn('Auth email check unavailable'));
 });

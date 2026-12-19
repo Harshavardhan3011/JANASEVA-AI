@@ -1,7 +1,7 @@
 {
   "name": "mock-portal",
   "version": "1.0.0",
-  "description": "Simulated Government Scholarship Portal for JANASEVA AI Demonstrations",
+  "description": "Simulated Government Scholarship Portal for JanSetu AI Demonstrations",
   "main": "server.js",
   "scripts": {
     "dev": "node server.js",
